@@ -1,6 +1,6 @@
 # Painel financeiro para agência de turismo
 
-Painel web (só front-end, sem build) que mostra como seria a gestão financeira de uma agência de viagens em grupo que recebe dos clientes pelo Asaas. Os dados são fictícios e a integração com o Asaas é simulada.
+Painel web (só front-end) que mostra como seria a gestão financeira de uma agência de viagens em grupo que recebe dos clientes pelo Asaas. Os dados são fictícios e a integração com o Asaas é simulada.
 
 ## Telas
 - **Visão geral**: indicadores (saldo, recebido no mês, a receber, inadimplência, margem prevista) e alertas automáticos: parcelas vencidas, viagens com margem baixa, câmbio sem trava, mês em que o caixa aperta e bons clientes sem viagem marcada.
@@ -11,10 +11,14 @@ Painel web (só front-end, sem build) que mostra como seria a gestão financeira
 - **Clientes**: total gasto, viagens, ticket médio, forma de pagamento preferida, pontualidade, valor em aberto, segmento (VIP, Fiel, Novo, Sem viagem há mais de 12 meses, Atenção) e a condição sugerida para cada um.
 
 ## Rodar
-Abra o `index.html` no navegador. Na Vercel, importe o repositório com o preset "Other", sem comando de build.
+`npm install` e `npm run dev`. Na Vercel, o `vercel.json` já configura Vite (`npm run build`, saída `dist`).
+
+## Visual
+Mesma família do site da Juntura (site-institucional-tech): papel cinza frio, tinta quase preta, um vermelho de revisão só no que pede atenção, Schibsted Grotesk + IBM Plex Mono, marcador "Quadro 0X". Vite + Tailwind 4 + GSAP (entrada, contagem dos números, DrawSVG na linha do saldo) + Lucide. Respeita `prefers-reduced-motion`.
 
 ## Arquivos
-- `js/dados.js`: geração determinística dos dados fictícios (viagens, clientes, cobranças no formato do Asaas, fornecedores).
-- `js/calculos.js`: regras de margem, ponto de equilíbrio, fluxo projetado, exposição cambial e segmentação de clientes.
-- `js/app.js`: telas e gráficos (SVG feito à mão, sem bibliotecas).
+- `src/dados.js`: geração determinística dos dados fictícios (viagens, clientes, cobranças no formato do Asaas, fornecedores).
+- `src/calculos.js`: regras de margem, ponto de equilíbrio, fluxo projetado, exposição cambial e segmentação de clientes.
+- `src/main.js`: telas, gráfico em SVG e animações.
+- `src/estilo.css`: tokens e componentes.
 - `docs/historico.md`: planejamento e mudanças.

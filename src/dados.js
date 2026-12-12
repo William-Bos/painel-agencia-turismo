@@ -121,3 +121,5 @@ VIAGENS.forEach(v => {
 SALDO_HOJE = Math.round((128000
   + COBRANCAS.filter(c => c.status === 'RECEIVED' && VIAGENS.find(v => v.id === c.viagem).dataSaida > HOJE).reduce((s, c) => s + c.liquido, 0)
   - FORNECEDORES.filter(f => f.pago && VIAGENS.find(v => v.id === f.viagem).dataSaida > HOJE).reduce((s, f) => s + f.valor * f.cotPaga, 0)) / 100) * 100;
+
+export { HOJE, SALDO_HOJE, RESERVA_MINIMA, IMPOSTO, COTACAO, DESPESAS_FIXAS, TAXAS, FORMA, VIAGENS, CLIENTES, VENDAS, COBRANCAS, FORNECEDORES, HISTORICO, criarVenda, sorteia, dia, maisDias, maisMeses };

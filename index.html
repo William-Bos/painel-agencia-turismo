@@ -4,33 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Painel financeiro · NOME DA AGÊNCIA</title>
-<link rel="stylesheet" href="css/app.css">
+<meta name="description" content="Painel financeiro de agência de viagens em grupo: extrato do Asaas, resultado por viagem, fluxo de caixa, câmbio e clientes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231b1c1e'/%3E%3Crect x='9' y='3' width='4' height='4' fill='%23c2401a'/%3E%3C/svg%3E">
 </head>
 <body>
-<aside class="lateral">
-  <div class="marca"><span class="logo">✈</span><div><b>NOME DA AGÊNCIA</b><small>Painel financeiro</small></div></div>
-  <nav id="menu">
-    <a href="#inicio" data-t="inicio"><i>◎</i>Visão geral</a>
-    <a href="#extrato" data-t="extrato"><i>⇣</i>Extrato Asaas</a>
-    <a href="#viagens" data-t="viagens"><i>⛰</i>Viagens em grupo</a>
-    <a href="#fluxo" data-t="fluxo"><i>≋</i>Fluxo de caixa 2027</a>
-    <a href="#cambio" data-t="cambio"><i>$</i>Câmbio</a>
-    <a href="#clientes" data-t="clientes"><i>☺</i>Clientes</a>
-  </nav>
-  <div class="sinc">
-    <div><span class="ponto"></span>Asaas conectado</div>
-    <small id="ultimaSinc"></small>
-    <button id="btnSinc" class="btn claro">Sincronizar agora</button>
+<header class="topo">
+  <div class="moldura topo-linha">
+    <a href="#inicio" class="marca"><span class="logo"><i></i></span><span><b>NOME DA AGÊNCIA</b><small class="meta">Painel financeiro</small></span></a>
+    <nav id="menu" aria-label="Seções">
+      <a href="#inicio" data-t="inicio">Visão geral</a>
+      <a href="#extrato" data-t="extrato">Extrato Asaas</a>
+      <a href="#viagens" data-t="viagens">Viagens</a>
+      <a href="#fluxo" data-t="fluxo">Fluxo de caixa</a>
+      <a href="#cambio" data-t="cambio">Câmbio</a>
+      <a href="#clientes" data-t="clientes">Clientes</a>
+    </nav>
+    <div class="sinc"><span class="meta" id="ultimaSinc"></span><button id="btnSinc" class="botao botao-primario pequeno"></button></div>
   </div>
-</aside>
-<main>
-  <header class="topo"><h1 id="titulo"></h1><div id="acoesTopo"></div></header>
-  <section id="tela"></section>
-</main>
-<div id="modal" class="modal" hidden><div class="caixa"><button class="fechar" id="fecharModal">×</button><div id="modalCorpo"></div></div></div>
-<div id="aviso" class="aviso" hidden></div>
-<script src="js/dados.js"></script>
-<script src="js/calculos.js"></script>
-<script src="js/app.js"></script>
+</header>
+<main id="tela" class="moldura"></main>
+<aside id="gaveta" class="gaveta" hidden><div class="gaveta-fundo" data-fechar></div><div class="gaveta-painel" role="dialog" aria-modal="true"><button class="fechar" data-fechar aria-label="Fechar"></button><div id="gavetaCorpo"></div></div></aside>
+<div id="aviso" class="aviso" role="status" hidden></div>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>

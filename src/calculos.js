@@ -1,26 +1,27 @@
+import { HOJE, SALDO_HOJE, IMPOSTO, COTACAO, DESPESAS_FIXAS, TAXAS, VIAGENS, CLIENTES, VENDAS, COBRANCAS, FORNECEDORES, dia, maisDias, maisMeses } from "./dados.js";
 // Regras de negócio: margens, fluxo projetado, câmbio e indicadores de clientes.
-const viagemPor = id => VIAGENS.find(v => v.id === id);
-const clientePor = id => CLIENTES.find(c => c.id === id);
-const soma = (a, f) => a.reduce((s, x) => s + f(x), 0);
-const mesChave = d => d.getFullYear() * 12 + d.getMonth();
+export const viagemPor = id => VIAGENS.find(v => v.id === id);
+export const clientePor = id => CLIENTES.find(c => c.id === id);
+export const soma = (a, f) => a.reduce((s, x) => s + f(x), 0);
+export const mesChave = d => d.getFullYear() * 12 + d.getMonth();
 
-function cotacaoDe(f, variacao = 0) {
+export function cotacaoDe(f, variacao = 0) {
   if (f.moeda === 'BRL') return 1;
   if (f.pago) return f.cotPaga;
   if (f.travado) return f.cotTravada;
   return COTACAO[f.moeda] * (1 + variacao);
 }
-const custoBRL = (f, variacao = 0) => f.valor * cotacaoDe(f, variacao);
+export const custoBRL = (f, variacao = 0) => f.valor * cotacaoDe(f, variacao);
 
 // Custo variável por passageiro em R$ (aberto = cotação de hoje, salvo câmbio travado)
-function custoPorPax(v, variacao = 0) {
+export function custoPorPax(v, variacao = 0) {
   return soma(v.custos.filter(c => c[3] === 'pax'), ([, moeda, valor]) =>
     valor * (moeda === 'BRL' ? 1 : v.travado ? v.cot : COTACAO[moeda] * (1 + variacao)));
 }
 const custoFixo = v => soma(v.custos.filter(c => c[3] === 'fixo'), c => c[2] * (c[1] === 'BRL' ? 1 : COTACAO[c[1]]));
 const contribuicaoPorPax = (v, variacao = 0) => v.preco * (1 - IMPOSTO - 0.015) - custoPorPax(v, variacao) // 1,5% = taxa média do Asaas;
 
-function resumoViagem(v, variacao = 0) {
+export function resumoViagem(v, variacao = 0) {
   const cobs = COBRANCAS.filter(c => c.viagem === v.id);
   const forn = FORNECEDORES.filter(f => f.viagem === v.id);
   const receita = soma(cobs, c => c.valor);
@@ -43,7 +44,7 @@ function resumoViagem(v, variacao = 0) {
 }
 
 // Fluxo de caixa projetado para 2027
-function fluxo2027({ variacao = 0, taxaVendas = 0.6, inadimplencia = true, metaNovos = 60000 } = {}) {
+export function fluxo2027({ variacao = 0, taxaVendas = 0.6, inadimplencia = true, metaNovos = 60000 } = {}) {
   const base = mesChave(new Date(2027, 0, 1));
   const meses = Array.from({ length: 12 }, (_, i) => ({ mes: new Date(2027, i, 1), clientes: 0, novas: 0, novos: 0, fornecedores: 0, fixas: 0, impostos: 0 }));
   const inad = inadimplencia ? indicadoresGerais().pctInad : 0;
@@ -85,7 +86,7 @@ function fluxo2027({ variacao = 0, taxaVendas = 0.6, inadimplencia = true, metaN
   return { saldoInicial: saldoIni, meses };
 }
 
-function indicadoresGerais() {
+export function indicadoresGerais() {
   const vencidas = COBRANCAS.filter(c => c.vencimento < HOJE);
   const atrasadas = vencidas.filter(c => c.status === 'OVERDUE');
   const mesAtual = mesChave(HOJE);
@@ -98,7 +99,7 @@ function indicadoresGerais() {
 }
 
 // Exposição cambial: o que ainda falta pagar em moeda estrangeira
-function exposicao(moeda) {
+export function exposicao(moeda) {
   const itens = FORNECEDORES.filter(f => f.moeda === moeda);
   const abertos = itens.filter(f => !f.pago);
   const pagos = itens.filter(f => f.pago);
@@ -115,7 +116,7 @@ function exposicao(moeda) {
 }
 
 // Indicadores por cliente
-function perfilCliente(c) {
+export function perfilCliente(c) {
   const vendas = VENDAS.filter(v => v.cliente === c.id);
   const cobs = COBRANCAS.filter(x => x.cliente === c.id);
   const vencidas = cobs.filter(x => x.vencimento < HOJE && x.forma !== 'CREDIT_CARD');
@@ -145,14 +146,14 @@ function perfilCliente(c) {
   p.sugestao = sugestao(p, meses);
   return p;
 }
-const SEGMENTOS = {
+export const SEGMENTOS = {
   vip: ['VIP', 'Gastou mais de R$ 30 mil e fez 3 viagens ou mais'],
   fiel: ['Fiel', 'Já viajou 2 vezes ou mais e paga em dia'],
   novo: ['Novo', 'Primeira viagem com a agência'],
   inativo: ['Sem viagem há +12 meses', 'Bom histórico, mas nada marcado'],
   atencao: ['Atenção', 'Parcela vencida ou pontualidade abaixo de 80%'],
 };
-function sugestao(p, meses) {
+export function sugestao(p, meses) {
   switch (p.seg) {
     case 'atencao': return p.vencido > 0 ? 'Cobrar parcela vencida antes de nova venda; na próxima, pedir entrada maior ou cartão' : 'Próxima venda com entrada maior ou no cartão';
     case 'vip': return p.proxima ? 'Pré-venda exclusiva do próximo grupo + 5% no Pix à vista' : 'Ligar com convite pessoal para a pré-venda de 2027';
