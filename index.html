@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel financeiro · NOME DA AGÊNCIA</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<aside class="lateral">
+  <div class="marca"><span class="logo">✈</span><div><b>NOME DA AGÊNCIA</b><small>Painel financeiro</small></div></div>
+  <nav id="menu">
+    <a href="#inicio" data-t="inicio"><i>◎</i>Visão geral</a>
+    <a href="#extrato" data-t="extrato"><i>⇣</i>Extrato Asaas</a>
+    <a href="#viagens" data-t="viagens"><i>⛰</i>Viagens em grupo</a>
+    <a href="#fluxo" data-t="fluxo"><i>≋</i>Fluxo de caixa 2027</a>
+    <a href="#cambio" data-t="cambio"><i>$</i>Câmbio</a>
+    <a href="#clientes" data-t="clientes"><i>☺</i>Clientes</a>
+  </nav>
+  <div class="sinc">
+    <div><span class="ponto"></span>Asaas conectado</div>
+    <small id="ultimaSinc"></small>
+    <button id="btnSinc" class="btn claro">Sincronizar agora</button>
+  </div>
+</aside>
+<main>
+  <header class="topo"><h1 id="titulo"></h1><div id="acoesTopo"></div></header>
+  <section id="tela"></section>
+</main>
+<div id="modal" class="modal" hidden><div class="caixa"><button class="fechar" id="fecharModal">×</button><div id="modalCorpo"></div></div></div>
+<div id="aviso" class="aviso" hidden></div>
+<script src="js/dados.js"></script>
+<script src="js/calculos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
