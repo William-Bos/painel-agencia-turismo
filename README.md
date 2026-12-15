@@ -1,24 +1,21 @@
 # Painel financeiro para agência de turismo
 
-Painel web (só front-end) que mostra como seria a gestão financeira de uma agência de viagens em grupo que recebe dos clientes pelo Asaas. Os dados são fictícios e a integração com o Asaas é simulada.
+Painel para uma agência de viagens em grupo enxergar o dinheiro de verdade: o que entrou, o que está para entrar, quem está atrasado, quanto cada viagem dá de lucro e como fica o caixa nos próximos meses, com os recebimentos vindos do Asaas.
+
+**[Ver a demonstração](https://painel-agencia-turismo.vercel.app)**
+
+![Painel financeiro](docs/prints/capa.webp)
 
 ## Telas
-- **Visão geral**: indicadores (saldo, recebido no mês, a receber, inadimplência, margem prevista) e alertas automáticos: parcelas vencidas, viagens com margem baixa, câmbio sem trava, mês em que o caixa aperta e bons clientes sem viagem marcada.
-- **Extrato Asaas**: cobranças como vêm da API (`/v3/payments`): cliente, viagem, parcela, forma, valor, taxa, líquido e status. Tem filtros, exportação para CSV e um botão "Sincronizar agora" que simula a chegada de novas cobranças.
-- **Viagens em grupo**: ocupação, ponto de equilíbrio, resultado da viagem (receita − taxas − impostos − fornecedores), contas de fornecedores com a cotação usada e a lista de passageiros com as parcelas.
-- **Fluxo de caixa 2027**: projeção mês a mês com premissas ajustáveis: variação do câmbio, porcentagem das vagas livres que ainda vão ser vendidas, vendas de grupos ainda não lançados e desconto da inadimplência.
-- **Câmbio**: cotação de hoje editável, valor já pago e a cotação média, quanto falta pagar sem trava, impacto de uma alta de 5% e ganho ou perda por viagem.
-- **Clientes**: total gasto, viagens, ticket médio, forma de pagamento preferida, pontualidade, valor em aberto, segmento (VIP, Fiel, Novo, Sem viagem há mais de 12 meses, Atenção) e a condição sugerida para cada um.
+- **Visão geral**: saldo, recebido no mês, a receber, inadimplência e margem, com alertas automáticos (parcelas vencidas, viagem com margem baixa, câmbio sem trava, mês em que o caixa aperta).
+- **Extrato do Asaas**: cobranças com taxa, valor líquido e situação, filtros e exportação para planilha.
+- **Viagens em grupo**: ocupação, ponto de equilíbrio, resultado de cada viagem e passageiros com as parcelas.
+- **Fluxo de caixa 2027**: projeção mês a mês, ajustando câmbio, vendas e inadimplência.
+- **Câmbio**: quanto falta pagar em moeda estrangeira e o impacto de uma alta no dólar.
+- **Clientes**: quanto cada um gasta, pontualidade, valor em aberto e grupo (VIP, fiel, novo, sumido).
 
-## Rodar
-`npm install` e `npm run dev`. Na Vercel, o `vercel.json` já configura Vite (`npm run build`, saída `dist`).
+**Tecnologias:** JavaScript, Tailwind CSS e animações com GSAP.
 
-## Visual
-Mesma família do site da Juntura (site-institucional-tech): papel cinza frio, tinta quase preta, um vermelho de revisão só no que pede atenção, Schibsted Grotesk + IBM Plex Mono, marcador "Quadro 0X". Vite + Tailwind 4 + GSAP (entrada, contagem dos números, DrawSVG na linha do saldo) + Lucide. Respeita `prefers-reduced-motion`.
+> Demonstração: agência, viagens e clientes são fictícios e a integração com o Asaas é simulada.
 
-## Arquivos
-- `src/dados.js`: geração determinística dos dados fictícios (viagens, clientes, cobranças no formato do Asaas, fornecedores).
-- `src/calculos.js`: regras de margem, ponto de equilíbrio, fluxo projetado, exposição cambial e segmentação de clientes.
-- `src/main.js`: telas, gráfico em SVG e animações.
-- `src/estilo.css`: tokens e componentes.
-- `docs/historico.md`: planejamento e mudanças.
+<sub>Documentação técnica: [docs/TECNICO.md](docs/TECNICO.md)</sub>

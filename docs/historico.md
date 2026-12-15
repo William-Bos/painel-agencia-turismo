@@ -15,3 +15,5 @@
 - Status com quadradinho e texto mono, sem selos coloridos. O vermelho aparece só no que pede atenção.
 - `impeccable detect` rodado em todas as telas: corrigidos o contraste do vermelho em texto (usa #a3330f), o placeholder e a ordem dos títulos. Agora passa limpo.
 - `vercel.json` força o preset Vite.
+
+- 15/12/2026: README virou vitrine para clientes; a parte técnica (comandos, variáveis, estrutura, deploy) foi para `docs/TECNICO.md`.
